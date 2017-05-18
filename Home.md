@@ -35,3 +35,36 @@ would get stuck on evaluating the second argument on `new-if`. But incase of nor
     (define (and x y) (if x y false))
     (define (or x y) (if x true y))
 These would be short circuited in case of normal order evaluation and they need special forms in applicative order.
+
+Exercise 1.10
+-------------
+Given
+
+    (define (A x y)
+      (cond ((= y 0) 0)
+            ((= x 0) (* 2 y))
+            ((= y 1) 2)
+            (else (A (- x 1)
+                     (A x (- y 1))))))
+    (define (f n) (A 0 n))
+
+    (define (g n) (A 1 n))
+
+    (define (h n) (A 2 n))
+
+    (define (k n) (* 5 n n))
+
+`(f n) = (A 0 n) = (* 2 n)` => 2n
+
+`(g n) = (A 1 n) = (A 0 (A 1 (- n 1))) = (* 2 (A 1 (- n 1))) = (* 2 (g (- n 1)))` => 2 * 2 * ... ntimes = 2<sup>n</sup>
+
+`(h n) = (A 2 n) = (A 1 (A 2 (- n 1))) = (g (h (- n 1)))` => 2 <sup> 2 <sup> 2 ... ntimes </sup></sup>
+
+
+Thus
+
+`(A 1 10) = (g 10)` => 2 <sup> 10 </sup> = 1024
+
+`(A 2 4) = (h 4)` => 2 <sup> 2 <sup> 2 <sup> 2 </sup> </sup> </sup> = 2 <sup> 2 <sup> 4 </sup> </sup> = 2 <sup> 16  </sup> = 65536
+
+`(A 3 3) = (A 2 (A 3 2)) = (A 2 (A 2 (A 3 1))) = (A 2 (A 2 2)) = (h (h 2))` => 2 <sup> 2 <sup> 2 <sup> 2 </sup> </sup> </sup> = 2 <sup> 2 <sup> 4 </sup> </sup> = 2 <sup> 16  </sup> = 65536 
