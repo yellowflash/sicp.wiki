@@ -68,3 +68,15 @@ Thus
 `(A 2 4) = (h 4)` => 2 <sup> 2 <sup> 2 <sup> 2 </sup> </sup> </sup> = 2 <sup> 2 <sup> 4 </sup> </sup> = 2 <sup> 16  </sup> = 65536
 
 `(A 3 3) = (A 2 (A 3 2)) = (A 2 (A 2 (A 3 1))) = (A 2 (A 2 2)) = (h (h 2))` => 2 <sup> 2 <sup> 2 <sup> 2 </sup> </sup> </sup> = 2 <sup> 2 <sup> 4 </sup> </sup> = 2 <sup> 16  </sup> = 65536 
+
+Exercise 1.34
+-------------
+
+Given
+
+    (define (f g)
+      (g 2)) 
+
+`(f f) = (f 2) = (2 2) = 2 is not a function hence error`
+
+
