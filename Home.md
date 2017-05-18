@@ -30,4 +30,8 @@ So incase of applicative order evaluation of
                          x)))
     (sqrt-iter 0.5 2)
 
-would get stuck on evaluating the second argument on `new-if`. But incase of normal order evaluation this is pretty equivalent to the `if`. As a corollary we can even build short-circuit binary operators `and` and `or` as functions in case of normal order but they have to be special form in applicative order evaluation.
+would get stuck on evaluating the second argument on `new-if`. But incase of normal order evaluation this is pretty equivalent to the `if`. As a corollary we can even build short-circuit binary operators `and` and `or` as functions in case of normal order but they have to be special form in applicative order evaluation. Like
+
+    (define (and x y) (if x y false))
+    (define (or x y) (if x true y))
+These would be short circuited in case of normal order evaluation and they need special forms in applicative order.
