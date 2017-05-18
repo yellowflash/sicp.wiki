@@ -94,6 +94,6 @@ My old solution is
 It could be slightly better, since that `(= x 2)` is already covered in the next case and we can get away with not doing the first check `(= x 1)` and instead just doing the `else` fall through.
 
     (define e-minus-2-series (cont-fraction (K 1.0) 
-				(lambda (x) 
+				 (lambda (x) 
 				  (cond ((= (remainder x 3) 2) (* (/ (+ x 1) 3) 2))
 					(else 1))) 100))
