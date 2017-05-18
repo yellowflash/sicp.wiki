@@ -97,3 +97,34 @@ It could be slightly better, since that `(= x 2)` is already covered in the next
 				 (lambda (x) 
 				  (cond ((= (remainder x 3) 2) (* (/ (+ x 1) 3) 2))
 					(else 1))) 100))
+
+Exercise 1.41
+-------------
+
+    (define (double  f) 
+        (lambda (x) 
+            (f (f x))))
+
+`(((double (double double)) inc) 5)  =`
+
+`(((double (lambda (x) (double (double x)))) inc) 5)`
+
+`(((double (lambda (x) (double (double x)))) inc) 5)`
+
+Lets call `(lambda (x) (double (double x)))` as `quadruple`
+
+`(((double quadruple) inc) 5)`
+
+`(((lambda (x) (quadruple (quadruple x))) inc) 5)`
+
+`((quadruple (quadruple inc)) 5)`
+
+`((quadruple (lambda (x) (inc (inc (inc (inc x)))))) 5)`
+
+Lets call `(lambda (x) (inc (inc (inc (inc x)))))` `add4`
+
+`((quadruple add4) 5)`
+
+`5 + 16 = 21` 
+
+ 
