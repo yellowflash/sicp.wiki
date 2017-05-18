@@ -79,4 +79,21 @@ Given
 
 `(f f) = (f 2) = (2 2) = 2 is not a function hence error`
 
+Exercise 1.38
+-------------
 
+My old solution is 
+
+    (define e-minus-2-series (cont-fraction (K 1.0) 
+				(lambda (x) 
+				  (cond ((= x 1) 1)
+					((= x 2) 2)
+					((= (remainder (+ x 1) 3) 0) (* (/ (+ x 1) 3) 2))
+					(else 1))) 100))
+
+It could be slightly better, since that `(= x 2)` is already covered in the next case and we can get away with not doing the first check `(= x 1)` and instead just doing the `else` fall through.
+
+    (define e-minus-2-series (cont-fraction (K 1.0) 
+				(lambda (x) 
+				  (cond ((= (remainder x 3) 2) (* (/ (+ x 1) 3) 2))
+					(else 1))) 100))
