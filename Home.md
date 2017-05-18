@@ -127,4 +127,28 @@ Lets call `(lambda (x) (inc (inc (inc (inc x)))))` `add4`
 
 `5 + 16 = 21` 
 
+Exercise 1.42
+-------------
+
+    (define (compose f g)
+        (lambda (x) 
+            (f (g x))))
+
+Exercise 1.43
+-------------
+
+    (define (repeated f n)
+        (if (= n 1) 
+            f             
+            (compose f (repeated f (- n 1)))))
+
+Tail recursive / Iterative
+
+    (define (repeated f n)
+        (define (iter ktimes k)
+             (if (= k n) 
+                 ktimes
+                 (iter (compose f ktimes) (+ k 1)))
+         (iter f 1))
+
  
